@@ -1,0 +1,43 @@
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python cache & compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Temporary & OS files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.log
+.DS_Store
+Thumbs.db
+
+# Duplicate backup folder
+database - Copy/
+
+# Private runtime user data
+database/users.json
+database/submissions.json
+
+# Large datasets & generated FAISS index files
+data/wikisent2.txt
+data/multilingual/
+data/multi_sentences.csv
+telugu_dataset.txt
+database/faiss_index.bin
+database/faiss_index_english.bin
+database/faiss_index_multilingual.bin
+database/sentences_english.pkl
+database/sentences_multilingual.pkl
+
