@@ -190,7 +190,7 @@ if st.session_state.role == "teacher" and page == "🏠 Dashboard":
             return ""
 
         st.dataframe(
-            df_flagged.style.applymap(color_score, subset=["Avg Plagiarism %"]),
+            df_flagged.style.map(color_score, subset=["Avg Plagiarism %"]),
             use_container_width=True
         )
     else:
@@ -346,7 +346,7 @@ elif (st.session_state.role == "teacher" and page == "📚 Batch Upload"):
             else:          return "background-color:#c8e6c9"
 
         st.dataframe(
-            df_summary.style.applymap(color_row, subset=["Plagiarism %"]),
+            df_summary.style.map(color_row, subset=["Plagiarism %"]),
             use_container_width=True
         )
 

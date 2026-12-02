@@ -30,6 +30,8 @@ FALLBACK = {
     "sentences": "database/sentences.pkl"
 }
 
+STREAMLIT_FALLBACK_INDEX = "database/.streamlit/faiss_index.bin"
+
 
 class PlagiarismEngine:
 
@@ -48,6 +50,9 @@ class PlagiarismEngine:
             print(f"   Run build_index_english.py or build_index_multilingual.py")
             index_path     = FALLBACK["index"]
             sentences_path = FALLBACK["sentences"]
+
+        if not os.path.exists(index_path) and os.path.exists(STREAMLIT_FALLBACK_INDEX):
+            index_path = STREAMLIT_FALLBACK_INDEX
 
         if not os.path.exists(index_path):
             raise FileNotFoundError(
